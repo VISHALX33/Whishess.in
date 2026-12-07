@@ -353,6 +353,70 @@
     height: 220px;
   }
 
+  /* MARQUEE */
+  .wf-marquee {
+    --wf-marquee-speed: 38s;
+    overflow: hidden;
+    padding: 1rem 0;
+    border-top: 0.5px solid rgba(201,169,110,0.2);
+    border-bottom: 0.5px solid rgba(201,169,110,0.2);
+    background: linear-gradient(90deg, rgba(201,169,110,0.06), rgba(242,217,208,0.08), rgba(201,169,110,0.06));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .wf-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: wf-marquee-scroll var(--wf-marquee-speed) linear infinite;
+  }
+
+  .wf-marquee:hover .wf-marquee-track { animation-play-state: paused; }
+
+  /* Uncomment to scroll left-to-right instead */
+  /* .wf-marquee-track { animation-direction: reverse; } */
+
+  .wf-marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    list-style: none;
+  }
+
+  .wf-marquee-group li {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    color: #F2D9D0;
+    letter-spacing: 0.02em;
+  }
+
+  .wf-marquee-group li::after {
+    content: '✦';
+    font-style: normal;
+    font-size: 13px;
+    color: #C9A96E;
+    margin: 0 2.25rem;
+  }
+
+  @keyframes wf-marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 640px) {
+    .wf-marquee { --wf-marquee-speed: 28s; padding: 0.8rem 0; }
+    .wf-marquee-group li { font-size: 18px; }
+    .wf-marquee-group li::after { margin: 0 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wf-marquee-track { animation: none; }
+  }
+
   /* STATS */
   .wf-stats {
     display: grid;
@@ -1040,8 +1104,174 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="whishess-luxury.css" />
   <link rel="stylesheet" href="ai-assistant.css" />
+  <style>
+  /* ---------- Hero WhatsApp CTA ---------- */
+  a.wf-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    text-decoration: none;
+  }
+  .wf-hero-wa svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ---------- Instagram strip ---------- */
+  .wf-insta {
+    padding: 4rem 0;
+    border-top: 0.5px solid rgba(201,169,110,0.12);
+  }
+  .wf-insta-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 0 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .wf-insta-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: #FAFAFA;
+    line-height: 1.15;
+  }
+  .wf-insta-head h2 em { font-style: italic; color: #F2D9D0; }
+  .wf-insta-follow svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    flex-shrink: 0;
+  }
+  .wf-insta-strip {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .wf-insta-track {
+    display: flex;
+    width: max-content;
+    animation: wf-insta-scroll 60s linear infinite;
+  }
+  .wf-insta-strip:hover .wf-insta-track,
+  .wf-insta-strip:focus-within .wf-insta-track { animation-play-state: paused; }
+  .wf-insta-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1rem;
+    padding-right: 1rem;
+    list-style: none;
+  }
+  .wf-insta-group a {
+    position: relative;
+    display: block;
+    width: 240px;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 0.5px solid rgba(201,169,110,0.25);
+  }
+  .wf-insta-group img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wf-insta-group a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(18,12,24,0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D9D0' stroke-width='1.6'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='.6' fill='%23F2D9D0'/%3E%3C/svg%3E") center / 34px no-repeat;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .wf-insta-group a:hover img,
+  .wf-insta-group a:focus-visible img { transform: scale(1.07); }
+  .wf-insta-group a:hover::after,
+  .wf-insta-group a:focus-visible::after { opacity: 1; }
+
+  /* scrolls left-to-right — opposite to the text marquee above Services */
+  @keyframes wf-insta-scroll {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+
+  @media (max-width: 640px) {
+    .wf-insta { padding: 3rem 0; }
+    .wf-insta-head { padding: 0 1.25rem; }
+    .wf-insta-head h2 { font-size: 30px; }
+    .wf-insta-follow { width: 100%; }
+    .wf-insta-group { gap: 0.75rem; padding-right: 0.75rem; }
+    .wf-insta-group a { width: 170px; border-radius: 12px; }
+    .wf-insta-track { animation-duration: 45s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wf-insta-track { animation: none; }
+    .wf-insta-strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .wf-insta-group[aria-hidden="true"] { display: none; }
+  }
+
+  /* ---------- Mobile sticky contact bar ---------- */
+  .wf-mbar { display: none; }
+
+  @media (max-width: 640px) {
+    body.wf-has-mbar { --wf-mbar-h: 68px; }
+
+    .wf-mbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9990;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+      background: rgba(18,12,24,0.92);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-top: 0.5px solid rgba(201,169,110,0.3);
+      box-shadow: 0 -10px 30px -12px rgba(0,0,0,0.6);
+    }
+    .wf-mbar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 48px;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .wf-mbar-btn:active { transform: scale(0.97); }
+    .wf-mbar-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .wf-mbar-wa { background: #25D366; color: #fff; }
+    .wf-mbar-wa svg { fill: #fff; }
+    .wf-mbar-call { border: 1px solid #C9A96E; color: #C9A96E; }
+
+    /* keep page content and floating widgets clear of the bar */
+    body.wf-has-mbar .wf-root { padding-bottom: var(--wf-mbar-h); }
+    body.wf-has-mbar .wf-ai-btn { bottom: calc(var(--wf-mbar-h) + 0.75rem + env(safe-area-inset-bottom, 0px)); }
+    body.wf-has-mbar .wf-ai-widget { bottom: calc(var(--wf-mbar-h) + 0.75rem + 54px + 0.75rem + env(safe-area-inset-bottom, 0px)); max-height: min(65vh, calc(100vh - 11rem)); }
+    body.wf-has-mbar .wf-back-to-top { bottom: calc(var(--wf-mbar-h) + 0.75rem + 54px + 0.75rem + env(safe-area-inset-bottom, 0px)); }
+    body.wf-has-mbar .wf-back-to-top.is-above-widget { bottom: calc(var(--wf-mbar-h) + 0.75rem + 54px + 0.75rem + min(65vh, calc(100vh - 11rem)) + 0.65rem + env(safe-area-inset-bottom, 0px)); }
+  }
+  </style>
 </head>
-<body>
+<body class="wf-has-mbar">
 
 <div class="wf-root">
   <h1 class="sr-only">Premium Gift Wrapping Service in Kota, Rajasthan — Whishess</h1>
@@ -1070,7 +1300,10 @@
       <p class="wf-hero-title" role="presentation">Every gift deserves a <em>beautiful</em> first impression</p>
       <p class="wf-hero-desc">Whishess is Kota's trusted gift wrapping studio for wedding hampers, festive presents, birthday gifts, trousseau packaging, and corporate orders — with home pickup and 1–2 day turnaround across the city.</p>
       <div class="wf-hero-actions">
-        <button class="wf-cta-btn filled" onclick="document.querySelector('.wf-contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        <a class="wf-cta-btn filled wf-hero-wa" href="https://wa.me/919571628921?text=Hi%20Whishess!%20I%27d%20like%20to%20get%20a%20gift%20wrapped.%0AOccasion%3A%20%0AGift%20size%3A%20%0ADate%20needed%3A%20" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.883 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
         <a href="gallery.html" class="wf-hero-link">See our work <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -1124,6 +1357,30 @@
       </div>
     </div>
   </section>
+
+  <!-- MARQUEE -->
+  <div class="wf-marquee" role="region" aria-label="Why choose Whishess">
+    <div class="wf-marquee-track">
+      <ul class="wf-marquee-group">
+        <li>Wedding Gift Wrapping</li>
+        <li>Home Pickup Across Kota</li>
+        <li>1–2 Day Turnaround</li>
+        <li>Corporate &amp; Bulk Orders</li>
+        <li>Festive Hampers</li>
+        <li>Personalised Tags &amp; Cards</li>
+        <li>Pay on Delivery</li>
+      </ul>
+      <ul class="wf-marquee-group" aria-hidden="true">
+        <li>Wedding Gift Wrapping</li>
+        <li>Home Pickup Across Kota</li>
+        <li>1–2 Day Turnaround</li>
+        <li>Corporate &amp; Bulk Orders</li>
+        <li>Festive Hampers</li>
+        <li>Personalised Tags &amp; Cards</li>
+        <li>Pay on Delivery</li>
+      </ul>
+    </div>
+  </div>
 
   <!-- SERVICES -->
   <section class="wf-section">
@@ -1192,6 +1449,48 @@
           <span class="wf-service-tag">Made to order</span>
           <a class="wf-see-wraps" href="customized-gift-wrapping.html">See the wrappings</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM STRIP -->
+  <section class="wf-insta" aria-labelledby="insta-heading">
+    <div class="wf-insta-head">
+      <div>
+        <p class="wf-section-eyebrow">On Instagram</p>
+        <h2 id="insta-heading">Fresh from the <em>studio</em></h2>
+      </div>
+      <a class="wf-cta-btn wf-insta-follow" href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+        Follow @whishess.in
+      </a>
+    </div>
+    <div class="wf-insta-strip">
+      <div class="wf-insta-track">
+        <ul class="wf-insta-group">
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742012/gallery-2_lyf86h.jpg" alt="Gift wrapped by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783872126/W3_ioxtsg.jpg" alt="Wedding gift wrapping by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742247/gallery-4_wicn9x.jpg" alt="Gift wrapped by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783872867/F1_fetn5o.jpg" alt="Festive gift wrapping by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742369/gallery-6_io0gp2.jpg" alt="Gift wrapped by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783873419/B3_o9ngnj.jpg" alt="Birthday gift wrapping by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742618/gallery-7_qbzcok.jpg" alt="Gift wrapped by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783873803/A3_dq2gyk.jpg" alt="Anniversary gift wrapping by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742791/gallery-9_enfvoe.jpg" alt="Celebration gift display by Whishess" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742089/gallery-3_wmh3jx.jpg" alt="Festive outfit wrapped with pearls by Whishess" loading="lazy" width="240" height="240" /></a></li>
+        </ul>
+        <ul class="wf-insta-group" aria-hidden="true">
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742012/gallery-2_lyf86h.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783872126/W3_ioxtsg.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742247/gallery-4_wicn9x.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783872867/F1_fetn5o.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742369/gallery-6_io0gp2.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783873419/B3_o9ngnj.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742618/gallery-7_qbzcok.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1783873803/A3_dq2gyk.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742791/gallery-9_enfvoe.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+          <li><a href="https://www.instagram.com/whishess.in/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://res.cloudinary.com/dwq5qifuk/image/upload/c_fill,w_480,h_480,q_auto,f_auto/v1782742089/gallery-3_wmh3jx.jpg" alt="" loading="lazy" width="240" height="240" /></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1441,6 +1740,18 @@
   </footer>
 
 </div>
+
+<!-- MOBILE STICKY CONTACT BAR -->
+<nav class="wf-mbar" aria-label="Quick contact">
+  <a class="wf-mbar-btn wf-mbar-wa" href="https://wa.me/919571628921?text=Hi%20Whishess!%20I%27d%20like%20to%20get%20a%20gift%20wrapped." target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.883 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <a class="wf-mbar-btn wf-mbar-call" href="tel:+919571628921">
+    <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+    Call Now
+  </a>
+</nav>
 
 <script>
   (function () {
