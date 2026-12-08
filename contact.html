@@ -420,7 +420,17 @@
 
           fetch(form.action, {
             method: 'POST',
-            body: new FormData(form),
+            body: (function (fd) {
+          // Unique subject per enquiry so Gmail doesn't thread separate customers into one conversation.
+          var path = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
+          var page = (!path || path === 'index') ? 'Home page' : path.replace(/-/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }) + ' page';
+          var name = (fd.get('Name') || '').toString().trim();
+          var occasion = (fd.get('Occasion') || '').toString().trim();
+          var base = (fd.get('subject') || 'New Whishess Enquiry').toString();
+          fd.set('subject', base + (name ? ' — ' + name : '') + (occasion ? ' · ' + occasion : '') + ' (' + page + ')');
+          fd.set('Page', page);
+          return fd;
+        })(new FormData(form)),
             headers: { 'Accept': 'application/json' }
           })
           .then(function (res) { return res.json(); })
