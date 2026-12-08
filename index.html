@@ -1120,6 +1120,18 @@
     flex-shrink: 0;
   }
 
+
+  /* ---------- Enquiry form: date needed ---------- */
+  .wf-date-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .wf-date-field > span {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(250,250,250,0.55);
+  }
+  .wf-date-field small { color: rgba(250,250,250,0.35); font-size: 11px; }
+  .wf-date-field input[type="date"] { color-scheme: dark; min-height: 2.9rem; }
+  .wf-date-field input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; }
+
   /* ---------- Instagram strip ---------- */
   .wf-insta {
     padding: 4rem 0;
@@ -1684,6 +1696,10 @@
           <option>Birthday</option>
           <option>Other</option>
         </select>
+        <label class="wf-date-field">
+          <span>Date needed <small>(optional)</small></span>
+          <input class="wf-input" type="date" name="Date needed" data-wf-min-today />
+        </label>
         <textarea class="wf-input" name="Message" rows="3" placeholder="Describe your gift or any special requests..." style="resize: vertical;"></textarea>
         <button class="wf-cta-btn filled" type="submit" style="width:100%;padding:0.9rem;">Send Enquiry</button>
         <p class="wf-form-status" style="font-size:12px;color:rgba(250,250,250,0.3);text-align:center">We typically respond within a few hours</p>
@@ -1755,6 +1771,10 @@
 
 <script>
   (function () {
+    var now = new Date();
+    var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    document.querySelectorAll('input[data-wf-min-today]').forEach(function (el) { el.min = today; });
+
     var forms = document.querySelectorAll('form[data-wf-enquiry]');
     forms.forEach(function (form) {
       form.addEventListener('submit', function (e) {
